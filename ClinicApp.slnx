@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/shared/">
+    <Project Path="shared/ClinicApp.Shared/ClinicApp.Shared.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/ClinicApp.Api/ClinicApp.Api.csproj" />
+    <Project Path="src/ClinicApp.Application/ClinicApp.Application.csproj" />
+    <Project Path="src/ClinicApp.Domain/ClinicApp.Domain.csproj" />
+    <Project Path="src/ClinicApp.Persistence/ClinicApp.Persistence.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ClinicApp.IntegrationTests/ClinicApp.IntegrationTests.csproj" />
+  </Folder>
+  <Folder Name="/docker/">
+    <File Path="docker-compose.yml" />
+    <File Path=".env" />
+  </Folder>
+</Solution>

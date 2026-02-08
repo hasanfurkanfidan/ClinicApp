@@ -1,0 +1,52 @@
+services:
+  postgres.db.clinicapp:
+    restart: always
+    image: postgres:16.2
+    container_name: postgres.db.clinicapp.container
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ClinicAppAuth}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres.db.clinicapp.volume:/var/lib/postgresql/data
+    networks:
+      - clinicapp-network
+
+  postgres.db.clinicapp.ui:
+    restart: always
+    image: dpage/pgadmin4
+    container_name: postgres.db.clinicapp.container.ui
+    ports:
+      - "8889:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@clinicapp.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin123}
+    volumes:
+      - postgres.db.clinicapp.ui.volume:/var/lib/pgadmin
+    networks:
+      - clinicapp-network
+    depends_on:
+      - postgres.db.clinicapp
+
+  rabbitmq.message.broker:
+    image: rabbitmq:3.13-management
+    container_name: rabbitmq.message.broker.container
+    restart: always
+    ports:
+      - "5673:5672"
+      - "15673:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-guest}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-guest}
+    networks:
+      - clinicapp-network
+
+volumes:
+  postgres.db.clinicapp.volume:
+  postgres.db.clinicapp.ui.volume:
+
+networks:
+  clinicapp-network:
+    driver: bridge
